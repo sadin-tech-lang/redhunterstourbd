@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0e17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="FF Esports" />
+  <title id="docTitle">FF Esports Arena</title>
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --card: #141927;
+      --card-2: #1c2336;
+      --accent: #ff4655;
+      --accent-2: #00e5ff;
+      --text: #f3f6fc;
+      --muted: #9aa4b8;
+      --success: #10b981;
+      --danger: #f43f5e;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 86px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #161c2e, #0e121d);
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-2);
+      letter-spacing: 0.6px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .bal-chip {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-2);
+      cursor: pointer;
+    }
+
+    .admin-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Top Quick Action Bar: Telegram Support + Withdraw Video + Download App */
+    .top-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .quick-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .quick-card .q-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .quick-tg {
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.22), rgba(2, 132, 199, 0.1));
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .quick-vid {
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.22), rgba(225, 29, 72, 0.1));
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+
+    .quick-app {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.1));
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    /* Video Guide Box */
+    .video-guide-box {
+      background: var(--card);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 14px;
+    }
+
+    .video-guide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .video-guide-head strong {
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .close-mini {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #090c14;
+    }
+
+    .video-frame-wrap iframe,
+    .video-frame-wrap video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mode-tab {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      padding: 15px 8px 17px;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mode-tab-title {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .mode-tab-sub {
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(180deg, rgba(255, 70, 85, 0.24), rgba(255, 70, 85, 0.1));
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(255, 70, 85, 0.2);
+    }
+
+    .mode-tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 16%;
+      right: 16%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .panel h2 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .panel h3 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .wallet-card {
+      background: linear-gradient(135deg, #1b2442, #31255e 55%, #193b54);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .wallet-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #cbd5e1;
+      text-transform: uppercase;
+    }
+
+    .wallet-brand {
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      margin-top: 2px;
+      margin-bottom: 12px;
+    }
+
+    .wallet-total {
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .wallet-sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .wallet-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .wallet-box span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: #cbd5e1;
+      letter-spacing: 0.6px;
+    }
+
+    .wallet-box strong {
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .holder-name {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #e2e8f0;
+    }
+
+    .action-tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tile-add {
+      background: linear-gradient(145deg, #10b981, #059669);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 18px 12px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tile-withdraw {
+      background: linear-gradient(145deg, #fb7185, #c026d3);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 18px 12px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .match-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .mode-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--accent-2);
+    }
+
+    .status-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--success);
+    }
+
+    .match-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--card-2);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .stats div span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .stats div strong {
+      font-size: 13px;
+    }
+
+    .room-box {
+      background: #0f1422;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+
+    .room-box strong {
+      color: #fff;
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-joined {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    .tx-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--card-2);
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #101522;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 7px 6px 9px;
+      z-index: 35;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 5px 4px;
+      border-radius: 10px;
+    }
+
+    .nav-btn.active {
+      background: rgba(255, 70, 85, 0.16);
+      color: #fff;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div id="brandLogoWrap" class="brand-logo-wrap">FF</div>
+      <div class="brand-text">
+        <h1 id="headerAppName">FF Esports Arena</h1>
+        <span id="headerAppTag">TOURNAMENT HUB</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="bal-chip" onclick="switchTab('tabAddMoney')">৳<span id="headerBal">0</span></div>
+      <button id="adminTopBtn" class="admin-btn" onclick="openAdmin()">Admin</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TOP BAR: TELEGRAM SUPPORT + HOW TO WITHDRAW VIDEO + DOWNLOAD APP -->
+    <div class="top-quick-grid">
+      <a id="telegramLinkBtn" class="quick-card quick-tg" href="https://t.me/" target="_blank" rel="noopener">
+        <span class="q-ico">✈️</span>
+        <span>Telegram Support</span>
+      </a>
+      <button class="quick-card quick-vid" type="button" onclick="toggleWithdrawVideo()">
+        <span class="q-ico">▶️</span>
+        <span>Withdraw ভিডিও</span>
+      </button>
+      <button id="installAppBtn" class="quick-card quick-app" type="button" onclick="triggerInstallApp()">
+        <span class="q-ico">⬇️</span>
+        <span>Download App</span>
+      </button>
+    </div>
+
+    <!-- COLLAPSIBLE WITHDRAW VIDEO PLAYER -->
+    <div id="withdrawVideoBox" class="video-guide-box hidden">
+      <div class="video-guide-head">
+        <strong>কীভাবে Withdraw করবে (ভিডিও গাইড)</strong>
+        <button class="close-mini" type="button" onclick="toggleWithdrawVideo()">বন্ধ করো ✕</button>
+      </div>
+      <div id="videoContainer"></div>
+    </div>
+
+    <section id="tabHome">
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="BR" onclick="selectMode('BR')">
+          <span class="mode-tab-title">BR MATCH</span>
+          <span class="mode-tab-sub">Battle Royale</span>
+        </button>
+        <button class="mode-tab" data-mode="CS" onclick="selectMode('CS')">
+          <span class="mode-tab-title">CS MATCH</span>
+          <span class="mode-tab-sub">Clash Squad</span>
+        </button>
+        <button class="mode-tab" data-mode="1HP" onclick="selectMode('1HP')">
+          <span class="mode-tab-title">1HP MATCH</span>
+          <span class="mode-tab-sub">Custom 1HP</span>
+        </button>
+      </div>
+
+      <div id="homeMatchList"></div>
+    </section>
+
+    <section id="tabResults" class="hidden">
+      <div class="panel">
+        <h2>Tournament Results</h2>
+        <p style="font-size:12px; color:var(--muted);">সম্পন্ন হওয়া ম্যাচগুলোর রেজাল্ট ও প্রাইজ লিস্ট</p>
+      </div>
+      <div id="resultsMatchList"></div>
+    </section>
+
+    <section id="tabAddMoney" class="hidden">
+      <div class="wallet-card">
+        <div class="wallet-label">WALLET</div>
+        <div id="walletBrandTitle" class="wallet-brand">FF Esports Arena</div>
+        <div class="wallet-total">৳<span id="wTotal">0</span></div>
+        <div class="wallet-sub-grid">
+          <div class="wallet-box">
+            <span>DEPOSIT</span>
+            <strong>৳<span id="wDeposit">0</span></strong>
+          </div>
+          <div class="wallet-box">
+            <span>WINNING</span>
+            <strong>৳<span id="wWinning">0</span></strong>
+          </div>
+        </div>
+        <div class="holder-name">CARD HOLDER: <span id="wHolder">PLAYER</span></div>
+      </div>
+
+      <div class="action-tiles">
+        <button class="tile-add" type="button" onclick="toggleBox('addMoneyBox')">
+          <span class="tile-icon">+</span>
+          <span>Add Money</span>
+        </button>
+        <button class="tile-withdraw" type="button" onclick="toggleBox('withdrawBox')">
+          <span class="tile-icon">−</span>
+          <span>Withdraw</span>
+        </button>
+      </div>
+
+      <div id="addMoneyBox" class="panel">
+        <h2>Add Money Request</h2>
+        <div class="row-2">
+          <div class="field">
+            <label>Method</label>
+            <select id="addMethod">
+              <option value="bKash">bKash</option>
+              <option value="Nagad">Nagad</option>
+              <option value="Rocket">Rocket</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Amount (৳)</label>
+            <input type="number" id="addAmount" placeholder="যেমন: 100" min="10" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Sender Number / Transaction ID</label>
+          <input type="text" id="addTrx" placeholder="যেমন: 017XXXXXXXX | TrxID: 9X8A7B" />
+        </div>
+        <button class="btn btn-success" type="button" onclick="submitAddMoney()">Submit Add Money Request</button>
+      </div>
+
+      <div id="withdrawBox" class="panel hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 style="margin:0;">Withdraw Request</h2>
+          <button class="close-mini" type="button" onclick="toggleWithdrawVideo(true)">▶️ ভিডিও দেখুন</button>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Method</label>
+            <select id="wdMethod">
+              <option value="bKash">bKash</option>
+              <option value="Nagad">Nagad</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Amount (৳)</label>
+            <input type="number" id="wdAmount" placeholder="যেমন: 50" min="10" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Receive Number</label>
+          <input type="text" id="wdNumber" placeholder="01XXXXXXXXX" />
+        </div>
+        <button class="btn btn-primary" type="button" onclick="submitWithdraw()">Request Withdraw</button>
+      </div>
+
+      <div class="panel">
+        <h3>Transaction History</h3>
+        <div id="txList"></div>
+      </div>
+    </section>
+
+    <section id="tabProfile" class="hidden">
+      <div class="panel">
+        <h2>Player Profile</h2>
+        <div class="field">
+          <label>Player Name</label>
+          <input type="text" id="profName" placeholder="তোমার নাম লিখো" />
+        </div>
+        <div class="field">
+          <label>Free Fire UID</label>
+          <input type="text" id="profUid" placeholder="তোমার FF UID লিখো" />
+        </div>
+        <button class="btn btn-primary" type="button" onclick="saveProfile()">Save Profile</button>
+      </div>
+
+      <div class="panel">
+        <h3>Joined Matches (<span id="joinedCount">0</span>)</h3>
+        <div id="profileJoinedList"></div>
+      </div>
+    </section>
+
+    <section id="adminLoginSection" class="panel hidden">
+      <h2>Main Admin Login</h2>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+        শুধুমাত্র তোমার অনুমতি ও পাসওয়ার্ড ছাড়া কেউ Admin Panel-এ ঢুকতে পারবে না।
+      </p>
+      <div class="field">
+        <label>Admin Password</label>
+        <input type="password" id="adminPass" placeholder="ডিফল্ট: admin123" />
+      </div>
+      <button class="btn btn-primary" type="button" onclick="doAdminLogin()">Unlock Admin Panel</button>
+    </section>
+
+    <section id="adminPanelSection" class="hidden">
+      <!-- APP BRANDING, LOGO, TELEGRAM & VIDEO SETTINGS -->
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 style="margin:0;">App Name, Logo, Telegram & Video</h2>
+          <button class="admin-btn active" type="button" onclick="doAdminLogout()">Logout</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>App Name (অ্যাপের নাম)</label>
+            <input type="text" id="cfgAppName" placeholder="যেমন: TXG Esports" />
+          </div>
+          <div class="field">
+            <label>Tagline / Short Text</label>
+            <input type="text" id="cfgAppTag" placeholder="যেমন: TOURNAMENT HUB" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>App Logo Image URL বা নিচ থেকে গ্যালারি ফটো সিলেক্ট করো</label>
+          <input type="text" id="cfgLogoUrl" placeholder="https://example.com/logo.png (অথবা নিচে ফাইল বেছে নাও)" />
+        </div>
+        <div class="field">
+          <input type="file" id="cfgLogoFile" accept="image/*" onchange="handleLogoUpload(event)" />
+        </div>
+
+        <div class="field">
+          <label>Telegram Support Link</label>
+          <input type="url" id="cfgTelegram" placeholder="https://t.me/your_channel_or_username" />
+        </div>
+
+        <div class="field">
+          <label>How to Withdraw Video Link (YouTube বা সরাসরি MP4 ভিডিও লিংক)</label>
+          <input type="url" id="cfgVideoUrl" placeholder="https://www.youtube.com/watch?v=... বা https://.../video.mp4" />
+        </div>
+
+        <button class="btn btn-success" type="button" onclick="saveAppSettings()">Save App Settings</button>
+      </div>
+
+      <!-- CREATE MATCH -->
+      <div class="panel">
+        <h2>নতুন ম্যাচ তৈরি করো</h2>
+        <div class="row-2">
+          <div class="field">
+            <label>Match Mode</label>
+            <select id="admMode">
+              <option value="BR">BR MATCH</option>
+              <option value="CS">CS MATCH</option>
+              <option value="1HP">1HP MATCH</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Status</label>
+            <select id="admStatus">
+              <option value="Open">Open</option>
+              <option value="Live Soon">Live Soon</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Match Title</label>
+          <input type="text" id="admTitle" placeholder="যেমন: Bermuda Squad Rush #02" />
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Entry Fee</label>
+            <input type="text" id="admEntry" value="Free" />
+          </div>
+          <div class="field">
+            <label>Prize Pool</label>
+            <input type="text" id="admPrize" value="500 Pts" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Max Slots</label>
+            <input type="number" id="admSlots" value="48" min="2" />
+          </div>
+          <div class="field">
+            <label>Time</label>
+            <input type="text" id="admTime" placeholder="9:00 PM" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Room ID</label>
+            <input type="text" id="admRoomId" placeholder="Room ID" />
+          </div>
+          <div class="field">
+            <label>Room Password</label>
+            <input type="text" id="admRoomPass" placeholder="Password" />
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="button" onclick="addMatch()">+ Add Match</button>
+      </div>
+
+      <div class="panel">
+        <h3>Add Money / Withdraw Requests</h3>
+        <div id="adminTxList"></div>
+      </div>
+
+      <div class="panel">
+        <h3>All Matches</h3>
+        <div id="adminMatchList"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tabHome" type="button" onclick="switchTab('tabHome')">
+      <span>🏠</span>
+      <span>HOME</span>
+    </button>
+    <button class="nav-btn" data-tab="tabResults" type="button" onclick="switchTab('tabResults')">
+      <span>🏅</span>
+      <span>RESULTS</span>
+    </button>
+    <button class="nav-btn" data-tab="tabAddMoney" type="button" onclick="switchTab('tabAddMoney')">
+      <span>💳</span>
+      <span>ADD MONEY</span>
+    </button>
+    <button class="nav-btn" data-tab="tabProfile" type="button" onclick="switchTab('tabProfile')">
+      <span>👤</span>
+      <span>PROFILE</span>
+    </button>
+  </nav>
+
+  <script>
+    const ADMIN_PASS = "admin123";
+    const K_SETTINGS = "ff_dark_settings_v1";
+    const K_MATCHES = "ff_dark_matches_v1";
+    const K_JOINED = "ff_dark_joined_v1";
+    const K_WALLET = "ff_dark_wallet_v1";
+    const K_TX = "ff_dark_tx_v1";
+    const K_PROFILE = "ff_dark_profile_v1";
+
+    let currentMode = "BR";
+    let adminLoggedIn = false;
+
+    const defaultSettings = {
+      appName: "FF Esports Arena",
+      appTag: "TOURNAMENT HUB",
+      logoData: "",
+      telegramUrl: "https://t.me/",
+      withdrawVideoUrl: ""
+    };
+
+    const defaultMatches = [
+      { id: "m1", mode: "BR", title: "Bermuda Full Map Squad #1", entry: "Free", prize: "1000 Pts", slots: 48, joined: 16, time: "8:00 PM", status: "Open", roomId: "882190", roomPass: "1122" },
+      { id: "m2", mode: "CS", title: "Clash Squad 4v4 Showdown", entry: "Free", prize: "300 Pts", slots: 8, joined: 4, time: "9:00 PM", status: "Open", roomId: "554120", roomPass: "3344" },
+      { id: "m3", mode: "1HP", title: "1HP Custom Challenge Lobby", entry: "Free", prize: "200 Pts", slots: 12, joined: 7, time: "10:00 PM", status: "Live Soon", roomId: "990123", roomPass: "7788" },
+      { id: "m4", mode: "BR", title: "Purgatory Survival Cup", entry: "Free", prize: "600 Pts", slots: 48, joined: 48, time: "Yesterday", status: "Completed", roomId: "Done", roomPass: "---" }
+    ];
+
+    function getSettings() {
+      const raw = localStorage.getItem(K_SETTINGS);
+      if (!raw) return { ...defaultSettings };
+      return { ...defaultSettings, ...JSON.parse(raw) };
+    }
+
+    function saveSettingsData(data) {
+      localStorage.setItem(K_SETTINGS, JSON.stringify(data));
+    }
+
+    function getMatches() {
+      const s = localStorage.getItem(K_MATCHES);
+      if (!s) {
+        localStorage.setItem(K_MATCHES, JSON.stringify(defaultMatches));
+        return defaultMatches;
+      }
+      return JSON.parse(s);
+    }
+
+    function saveMatches(d) {
+      localStorage.setItem(K_MATCHES, JSON.stringify(d));
+    }
+
+    function getJoined() {
+      return JSON.parse(localStorage.getItem(K_JOINED) || "[]");
+    }
+
+    function saveJoined(d) {
+      localStorage.setItem(K_JOINED, JSON.stringify(d));
+    }
+
+    function getWallet() {
+      return JSON.parse(localStorage.getItem(K_WALLET) || '{"deposit":0,"winning":0}');
+    }
+
+    function saveWallet(w) {
+      localStorage.setItem(K_WALLET, JSON.stringify(w));
+    }
+
+    function getTx() {
+      return JSON.parse(localStorage.getItem(K_TX) || "[]");
+    }
+
+    function saveTx(t) {
+      localStorage.setItem(K_TX, JSON.stringify(t));
+    }
+
+    function getProfile() {
+      return JSON.parse(localStorage.getItem(K_PROFILE) || '{"name":"PLAYER","uid":""}');
+    }
+
+    function saveProfileData(p) {
+      localStorage.setItem(K_PROFILE, JSON.stringify(p));
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function toEmbedVideoHtml(url) {
+      const clean = (url || "").trim();
+      if (!clean) {
+        return `<div style="padding:18px; text-align:center; font-size:12px; color:var(--muted);">এখনো Withdraw ভিডিও লিংক যোগ করা হয়নি। Admin Panel থেকে ভিডিও লিংক দিলে এখানে দেখা যাবে।</div>`;
+      }
+      const ytMatch = clean.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) {
+        return `<div class="video-frame-wrap"><iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen></iframe></div>`;
+      }
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(clean)) {
+        return `<div class="video-frame-wrap"><video src="${esc(clean)}" controls playsinline></video></div>`;
+      }
+      return `<div style="padding:14px; text-align:center;"><a href="${esc(clean)}" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-block; text-decoration:none;">ভিডিওটি ওপেন করে দেখুন ↗</a></div>`;
+    }
+
+    function applyBranding() {
+      const cfg = getSettings();
+      const name = cfg.appName || "FF Esports Arena";
+      const tag = cfg.appTag || "TOURNAMENT HUB";
+
+      document.title = name;
+      document.getElementById("headerAppName").textContent = name;
+      document.getElementById("headerAppTag").textContent = tag;
+      document.getElementById("walletBrandTitle").textContent = name;
+
+      const logoWrap = document.getElementById("brandLogoWrap");
+      if (cfg.logoData) {
+        logoWrap.innerHTML = `<img src="${esc(cfg.logoData)}" alt="Logo" />`;
+      } else {
+        const initials = name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "FF";
+        logoWrap.textContent = initials;
+      }
+
+      const tgBtn = document.getElementById("telegramLinkBtn");
+      tgBtn.href = cfg.telegramUrl || "https://t.me/";
+
+      document.getElementById("videoContainer").innerHTML = toEmbedVideoHtml(cfg.withdrawVideoUrl);
+    }
+
+    function toggleWithdrawVideo(forceOpen = false) {
+      const box = document.getElementById("withdrawVideoBox");
+      if (forceOpen) {
+        box.classList.remove("hidden");
+      } else {
+        box.classList.toggle("hidden");
+      }
+      if (!box.classList.contains("hidden")) {
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    // Dynamic PWA Manifest
+    (function setupPWA() {
+      const cfg = getSettings();
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0b0e17"/><rect x="18" y="18" width="156" height="156" rx="32" fill="#ff4655"/><text x="96" y="116" font-family="sans-serif" font-size="74" font-weight="900" fill="#ffffff" text-anchor="middle">FF</text></svg>`;
+      const iconUrl = cfg.logoData || ("data:image/svg+xml;base64," + btoa(iconSvg));
+      const manifest = {
+        name: cfg.appName || "FF Esports Arena",
+        short_name: (cfg.appName || "FF Esports").slice(0, 15),
+        start_url: ".",
+        display: "standalone",
+        background_color: "#0b0e17",
+        theme_color: "#0b0e17",
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/png" },
+          { src: iconUrl, sizes: "512x512", type: "image/png" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) btn.innerHTML = `<span class="q-ico">⬇️</span><span>Install App</span>`;
+    });
+
+    async function triggerInstallApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        alert("অ্যাপটি ফোনে ইনস্টল করতে:
+১. পেজটি Chrome ব্রাউজারে ওপেন করো।
+২. ওপরের ডানদিকে তিন ডট (⋮) মেনুতে চাপ দাও।
+৩. 'Install app' বা 'Add to Home screen'-এ চাপ দিলে ফোনে অ্যাপ আইকন বসে যাবে!");
+      }
+    }
+
+    function hideAllViews() {
+      ["tabHome", "tabResults", "tabAddMoney", "tabProfile", "adminLoginSection", "adminPanelSection"].forEach((id) => {
+        document.getElementById(id).classList.add("hidden");
+      });
+    }
+
+    function switchTab(tabId) {
+      hideAllViews();
+      document.getElementById(tabId).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      renderAll();
+    }
+
+    function selectMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll(".mode-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+      renderHomeMatches();
+    }
+
+    function renderWalletUI() {
+      const w = getWallet();
+      const total = Number(w.deposit || 0) + Number(w.winning || 0);
+      const prof = getProfile();
+      document.getElementById("headerBal").textContent = total;
+      document.getElementById("wTotal").textContent = total;
+      document.getElementById("wDeposit").textContent = Number(w.deposit || 0);
+      document.getElementById("wWinning").textContent = Number(w.winning || 0);
+      document.getElementById("wHolder").textContent = (prof.name || "PLAYER").toUpperCase();
+    }
+
+    function matchCard(m) {
+      const joined = getJoined().includes(m.id);
+      const roomHtml = joined
+        ? `<strong>Room ID:</strong> ${esc(m.roomId || "শীঘ্রই দেওয়া হবে")} &nbsp;|&nbsp; <strong>Pass:</strong> ${esc(m.roomPass || "---")}`
+        : `ম্যাচে জয়েন করলে Room ID ও Password দেখতে পাবে।`;
+
+      return `
+        <div class="match-card">
+          <div class="card-top">
+            <span class="mode-tag">${esc(m.mode)} MATCH</span>
+            <span class="status-tag">${esc(m.status)}</span>
+          </div>
+          <div class="match-title">${esc(m.title)}</div>
+          <div class="stats">
+            <div><span>Time</span><strong>${esc(m.time)}</strong></div>
+            <div><span>Prize</span><strong>${esc(m.prize)}</strong></div>
+            <div><span>Slots</span><strong>${m.joined}/${m.slots}</strong></div>
+          </div>
+          <div class="room-box">${roomHtml}</div>
+          <button
+            class="btn ${joined ? "btn-joined" : "btn-primary"}"
+            type="button"
+            ${joined ? "disabled" : ""}
+            onclick="joinMatch('${m.id}')"
+          >
+            ${joined ? "Joined ✓" : "Join Match"}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderHomeMatches() {
+      const list = getMatches().filter((m) => m.mode === currentMode);
+      document.getElementById("homeMatchList").innerHTML = list.length
+        ? list.map(matchCard).join("")
+        : `<div class="empty">এই মোডে এখনো কোনো ম্যাচ নেই।</div>`;
+    }
+
+    function joinMatch(id) {
+      const joined = getJoined();
+      if (joined.includes(id)) return;
+      const matches = getMatches();
+      const target = matches.find((m) => m.id === id);
+      if (!target) return;
+      if (target.joined >= target.slots) {
+        alert("এই ম্যাচের সব স্লট পূর্ণ হয়ে গেছে!");
+        return;
+      }
+      target.joined += 1;
+      joined.push(id);
+      saveMatches(matches);
+      saveJoined(joined);
+      renderAll();
+    }
+
+    function renderResults() {
+      const done = getMatches().filter((m) => m.status === "Completed");
+      document.getElementById("resultsMatchList").innerHTML = done.length
+        ? done.map((m) => `
+            <div class="match-card">
+              <div class="card-top">
+                <span class="mode-tag">${esc(m.mode)} MATCH</span>
+                <span class="status-tag">Completed</span>
+              </div>
+              <div class="match-title">${esc(m.title)}</div>
+              <p style="font-size:12px; color:var(--muted);">Prize: <strong>${esc(m.prize)}</strong> • Time: ${esc(m.time)}</p>
+            </div>
+          `).join("")
+        : `<div class="empty">এখনো কোনো Completed ম্যাচের রেজাল্ট নেই।</div>`;
+    }
+
+    function toggleBox(boxId) {
+      document.getElementById("addMoneyBox").classList.toggle("hidden", boxId !== "addMoneyBox");
+      document.getElementById("withdrawBox").classList.toggle("hidden", boxId !== "withdrawBox");
+    }
+
+    function submitAddMoney() {
+      const method = document.getElementById("addMethod").value;
+      const amt = parseInt(document.getElementById("addAmount").value, 10);
+      const trx = document.getElementById("addTrx").value.trim();
+
+      if (!amt || amt <= 0) {
+        alert("সঠিক Amount লিখো।");
+        return;
+      }
+      if (!trx) {
+        alert("Sender Number বা Transaction ID লিখো।");
+        return;
+      }
+
+      const txs = getTx();
+      txs.unshift({
+        id: "tx_" + Date.now(),
+        type: "Add Money",
+        method,
+        amount: amt,
+        detail: trx,
+        status: "Pending"
+      });
+      saveTx(txs);
+      document.getElementById("addAmount").value = "";
+      document.getElementById("addTrx").value = "";
+      alert("Add Money রিকোয়েস্ট পাঠানো হয়েছে! Admin Panel থেকে Approve করলে ব্যালেন্স যোগ হবে।");
+      renderTxList();
+    }
+
+    function submitWithdraw() {
+      const method = document.getElementById("wdMethod").value;
+      const amt = parseInt(document.getElementById("wdAmount").value, 10);
+      const num = document.getElementById("wdNumber").value.trim();
+      const w = getWallet();
+      const total = Number(w.deposit || 0) + Number(w.winning || 0);
+
+      if (!amt || amt <= 0) {
+        alert("সঠিক Amount লিখো।");
+        return;
+      }
+      if (amt > total) {
+        alert("পর্যাপ্ত ব্যালেন্স নেই!");
+        return;
+      }
+      if (!num) {
+        alert("Receive Number লিখো।");
+        return;
+      }
+
+      const txs = getTx();
+      txs.unshift({
+        id: "tx_" + Date.now(),
+        type: "Withdraw",
+        method,
+        amount: amt,
+        detail: num,
+        status: "Pending"
+      });
+      saveTx(txs);
+      document.getElementById("wdAmount").value = "";
+      document.getElementById("wdNumber").value = "";
+      alert("Withdraw রিকোয়েস্ট জমা হয়েছে!");
+      renderTxList();
+    }
+
+    function renderTxList() {
+      const txs = getTx();
+      document.getElementById("txList").innerHTML = txs.length
+        ? txs.map((t) => `
+            <div class="tx-row">
+              <div>
+                <strong>${esc(t.type)} (${esc(t.method)})</strong><br />
+                <span style="color:var(--muted);">${esc(t.detail)}</span>
+              </div>
+              <div style="text-align:right;">
+                <strong>৳${t.amount}</strong><br />
+                <span style="color:${t.status === "Approved" ? "#10b981" : t.status === "Rejected" ? "#f43f5e" : "#f59e0b"};">${esc(t.status)}</span>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="empty">কোনো ট্রানজেকশন হিস্ট্রি নেই।</div>`;
+    }
+
+    function renderProfile() {
+      const p = getProfile();
+      document.getElementById("profName").value = p.name || "";
+      document.getElementById("profUid").value = p.uid || "";
+
+      const joinedIds = getJoined();
+      const matches = getMatches().filter((m) => joinedIds.includes(m.id));
+      document.getElementById("joinedCount").textContent = matches.length;
+      document.getElementById("profileJoinedList").innerHTML = matches.length
+        ? matches.map(matchCard).join("")
+        : `<div class="empty">তুমি এখনো কোনো ম্যাচে জয়েন করোনি।</div>`;
+    }
+
+    function saveProfile() {
+      const name = document.getElementById("profName").value.trim() || "PLAYER";
+      const uid = document.getElementById("profUid").value.trim();
+      saveProfileData({ name, uid });
+      renderWalletUI();
+      alert("প্রোফাইল সেভ হয়েছে!");
+    }
+
+    function openAdmin() {
+      hideAllViews();
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      if (adminLoggedIn) {
+        document.getElementById("adminPanelSection").classList.remove("hidden");
+        loadAdminSettingsForm();
+        renderAdminSection();
+      } else {
+        document.getElementById("adminLoginSection").classList.remove("hidden");
+      }
+    }
+
+    function loadAdminSettingsForm() {
+      const cfg = getSettings();
+      document.getElementById("cfgAppName").value = cfg.appName || "";
+      document.getElementById("cfgAppTag").value = cfg.appTag || "";
+      document.getElementById("cfgLogoUrl").value = cfg.logoData || "";
+      document.getElementById("cfgTelegram").value = cfg.telegramUrl || "";
+      document.getElementById("cfgVideoUrl").value = cfg.withdrawVideoUrl || "";
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById("cfgLogoUrl").value = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAppSettings() {
+      if (!adminLoggedIn) return;
+      const updated = {
+        appName: document.getElementById("cfgAppName").value.trim() || "FF Esports Arena",
+        appTag: document.getElementById("cfgAppTag").value.trim() || "TOURNAMENT HUB",
+        logoData: document.getElementById("cfgLogoUrl").value.trim(),
+        telegramUrl: document.getElementById("cfgTelegram").value.trim() || "https://t.me/",
+        withdrawVideoUrl: document.getElementById("cfgVideoUrl").value.trim()
+      };
+      saveSettingsData(updated);
+      applyBranding();
+      alert("অ্যাপের নাম, লোগো, টেলিগ্রাম ও ভিডিও সেটিংস সেভ হয়েছে!");
+    }
+
+    function doAdminLogin() {
+      const pass = document.getElementById("adminPass").value;
+      if (pass === ADMIN_PASS) {
+        adminLoggedIn = true;
+        document.getElementById("adminPass").value = "";
+        document.getElementById("adminTopBtn").classList.add("active");
+        openAdmin();
+      } else {
+        alert("ভুল পাসওয়ার্ড!");
+      }
+    }
+
+    function doAdminLogout() {
+      adminLoggedIn = false;
+      document.getElementById("adminTopBtn").classList.remove("active");
+      switchTab("tabHome");
+    }
+
+    function addMatch() {
+      if (!adminLoggedIn) return;
+      const title = document.getElementById("admTitle").value.trim();
+      if (!title) {
+        alert("Match Title লিখো।");
+        return;
+      }
+      const matches = getMatches();
+      matches.unshift({
+        id: "m_" + Date.now(),
+        mode: document.getElementById("admMode").value,
+        status: document.getElementById("admStatus").value,
+        title,
+        entry: document.getElementById("admEntry").value.trim() || "Free",
+        prize: document.getElementById("admPrize").value.trim() || "0",
+        slots: parseInt(document.getElementById("admSlots").value, 10) || 12,
+        joined: 0,
+        time: document.getElementById("admTime").value.trim() || "TBD",
+        roomId: document.getElementById("admRoomId").value.trim(),
+        roomPass: document.getElementById("admRoomPass").value.trim()
+      });
+      saveMatches(matches);
+      document.getElementById("admTitle").value = "";
+      document.getElementById("admRoomId").value = "";
+      document.getElementById("admRoomPass").value = "";
+      alert("নতুন ম্যাচ যোগ হয়েছে!");
+      renderAdminSection();
+      renderHomeMatches();
+    }
+
+    function deleteMatch(id) {
+      if (!adminLoggedIn) return;
+      saveMatches(getMatches().filter((m) => m.id !== id));
+      renderAdminSection();
+      renderHomeMatches();
+    }
+
+    function decideTx(txId, decision) {
+      if (!adminLoggedIn) return;
+      const txs = getTx();
+      const tx = txs.find((x) => x.id === txId);
+      if (!tx || tx.status !== "Pending") return;
+
+      const wallet = getWallet();
+      if (decision === "Approved") {
+        if (tx.type === "Add Money") {
+          wallet.deposit = Number(wallet.deposit || 0) + Number(tx.amount || 0);
+        } else if (tx.type === "Withdraw") {
+          const total = Number(wallet.deposit || 0) + Number(wallet.winning || 0);
+          if (tx.amount > total) {
+            alert("ইউজার ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই।");
+            return;
+          }
+          let rem = Number(tx.amount || 0);
+          const fromDep = Math.min(Number(wallet.deposit || 0), rem);
+          wallet.deposit = Number(wallet.deposit || 0) - fromDep;
+          rem -= fromDep;
+          if (rem > 0) {
+            wallet.winning = Math.max(0, Number(wallet.winning || 0) - rem);
+          }
+        }
+        saveWallet(wallet);
+      }
+
+      tx.status = decision;
+      saveTx(txs);
+      renderWalletUI();
+      renderTxList();
+      renderAdminSection();
+    }
+
+    function renderAdminSection() {
+      const txs = getTx();
+      document.getElementById("adminTxList").innerHTML = txs.length
+        ? txs.map((t) => `
+            <div class="tx-row">
+              <div>
+                <strong>${esc(t.type)} • ৳${t.amount}</strong><br />
+                <span style="color:var(--muted);">${esc(t.method)} | ${esc(t.detail)} | Status: ${esc(t.status)}</span>
+              </div>
+              ${
+                t.status === "Pending"
+                  ? `<div style="display:flex; gap:6px;">
+                      <button class="btn btn-success" style="padding:6px 10px; width:auto;" onclick="decideTx('${t.id}','Approved')">Approve</button>
+                      <button class="btn btn-danger" style="padding:6px 10px; width:auto;" onclick="decideTx('${t.id}','Rejected')">Reject</button>
+                    </div>`
+                  : `<span style="font-size:11px; color:var(--muted);">${esc(t.status)}</span>`
+              }
+            </div>
+          `).join("")
+        : `<div class="empty">কোনো পেন্ডিং বা হিস্ট্রি রিকোয়েস্ট নেই।</div>`;
+
+      const matches = getMatches();
+      document.getElementById("adminMatchList").innerHTML = matches.length
+        ? matches.map((m) => `
+            <div class="match-card">
+              <div class="card-top">
+                <span class="mode-tag">${esc(m.mode)}</span>
+                <span class="status-tag">${esc(m.status)}</span>
+              </div>
+              <div class="match-title">${esc(m.title)}</div>
+              <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">Slots: ${m.joined}/${m.slots} • Room: ${esc(m.roomId || "N/A")}</p>
+              <button class="btn btn-danger" type="button" onclick="deleteMatch('${m.id}')">Delete</button>
+            </div>
+          `).join("")
+        : `<div class="empty">কোনো ম্যাচ নেই।</div>`;
+    }
+
+    function renderAll() {
+      applyBranding();
+      renderWalletUI();
+      renderHomeMatches();
+      renderResults();
+      renderTxList();
+      renderProfile();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
